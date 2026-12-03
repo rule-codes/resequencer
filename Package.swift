@@ -8,7 +8,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/queue", branch: "main"),
         .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
-        .package(url: "https://github.com/rule-codes/memory-allocation", branch: "main"),
+        .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -19,7 +19,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Queue", package: "queue"),
                 .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
-                .product(name: "Memory Allocator Protocol", package: "memory-allocation"),
+                .product(name: "Memory Allocator Protocol", package: "memory"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Cardinal", package: "cardinal"),
