@@ -1,4 +1,4 @@
-import Buffer_Ring_Primitive
+import Buffer_Ring
 public import Cardinal
 import Index
 import Memory_Allocator_Protocol

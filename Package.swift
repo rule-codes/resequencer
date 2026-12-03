@@ -7,7 +7,7 @@ let package = Package(
     products: [.library(name: "Resequencer", targets: ["Resequencer"])],
     dependencies: [
         .package(url: "https://github.com/rule-codes/queue", branch: "main"),
-        .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Ring"]),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
@@ -18,7 +18,7 @@ let package = Package(
             name: "Resequencer",
             dependencies: [
                 .product(name: "Queue", package: "queue"),
-                .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
+                .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory Allocator Protocol", package: "memory"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
