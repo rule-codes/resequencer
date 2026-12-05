@@ -1,7 +1,7 @@
 import Buffer_Ring
 public import Cardinal
 import Index
-import Memory_Allocator_Protocol
+import Memory
 public import Ordinal
 import Queue
 
@@ -51,7 +51,7 @@ extension Resequencer where Value: ~Copyable {
             throw .behind
         }
         guard offset < window else { throw .beyond }
-        let slot = Queue<Value?>.Index(Ordinal(offset))
+        let slot = Index<Value?>(Ordinal(offset))
         while slots.count <= slot { slots.enqueue(nil) }
         guard slots[slot] == nil else { throw .waiting }
         slots[slot] = consume value

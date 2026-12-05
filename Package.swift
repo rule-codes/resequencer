@@ -19,7 +19,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Queue", package: "queue"),
                 .product(name: "Buffer Ring", package: "buffer"),
-                .product(name: "Memory Allocator Protocol", package: "memory"),
+                .product(name: "Memory", package: "memory"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Cardinal", package: "cardinal"),
