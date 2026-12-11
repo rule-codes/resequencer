@@ -14,12 +14,10 @@ extension `Resequencer Tests` {
     struct `Every value ends exactly once` {}
 }
 
-/// Counts the tokens that have ended.
 private final class Ledger {
     var ended: [UInt] = []
 }
 
-/// A move-only value that reports its end.
 private struct Token: ~Copyable {
     let position: UInt
     let ledger: Ledger
@@ -27,7 +25,6 @@ private struct Token: ~Copyable {
     deinit { ledger.ended.append(position) }
 }
 
-/// What a resequencer of `Int`s looks like from outside.
 private struct Snapshot: Equatable {
     var next: Ordinal?
     var count: Cardinal
