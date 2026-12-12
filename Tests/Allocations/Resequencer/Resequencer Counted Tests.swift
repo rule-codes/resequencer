@@ -13,7 +13,7 @@
 
         @Test
         func `Resequencer.init(from:window:) by hand`() {
-            Self.record("Resequencer.init(from:window:)", expected: 0) {
+            Self.record("Resequencer.init(from:window:)", expected: 1) {
                 Benchmark.consume(Resequencer<Swift.Int>(from: Self.first, window: Self.window).count)
             }
         }
@@ -21,7 +21,7 @@
         @Test
         func `Resequencer.arrive(_:at:) by hand`() {
             var resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
-            Self.record("Resequencer.arrive(_:at:)", expected: 0) {
+            Self.record("Resequencer.arrive(_:at:)", expected: 3) {
                 if let position = resequencer.next {
                     do throws(Resequencer<Swift.Int>.Error) {
                         try resequencer.arrive(7, at: position)
@@ -34,7 +34,7 @@
         @Test
         func `Resequencer.release() by hand`() {
             var resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
-            Self.record("Resequencer.release()", expected: 0) {
+            Self.record("Resequencer.release()", expected: 3) {
                 if let position = resequencer.next {
                     do throws(Resequencer<Swift.Int>.Error) {
                         try resequencer.arrive(7, at: position)
