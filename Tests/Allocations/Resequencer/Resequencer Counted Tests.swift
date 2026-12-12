@@ -23,7 +23,9 @@
             var resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
             Self.record("Resequencer.arrive(_:at:)", expected: 0) {
                 if let position = resequencer.next {
-                    try? resequencer.arrive(7, at: position)
+                    do throws(Resequencer<Swift.Int>.Error) {
+                        try resequencer.arrive(7, at: position)
+                    } catch {}
                 }
                 Benchmark.consume(resequencer.release())
             }
@@ -34,7 +36,9 @@
             var resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
             Self.record("Resequencer.release()", expected: 0) {
                 if let position = resequencer.next {
-                    try? resequencer.arrive(7, at: position)
+                    do throws(Resequencer<Swift.Int>.Error) {
+                        try resequencer.arrive(7, at: position)
+                    } catch {}
                 }
                 Benchmark.consume(resequencer.release())
             }
