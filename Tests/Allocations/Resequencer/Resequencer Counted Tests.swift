@@ -41,6 +41,22 @@
         }
 
         @Test
+        func `Resequencer.next by hand`() {
+            let resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
+            Self.record("Resequencer.next", expected: 0) {
+                Benchmark.consume(resequencer.next)
+            }
+        }
+
+        @Test
+        func `Resequencer.count by hand`() {
+            let resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
+            Self.record("Resequencer.count", expected: 0) {
+                Benchmark.consume(resequencer.count)
+            }
+        }
+
+        @Test
         func `Resequencer.isEmpty by hand`() {
             let resequencer = Resequencer<Swift.Int>(from: Self.first, window: Self.window)
             Self.record("Resequencer.isEmpty", expected: 0) {
