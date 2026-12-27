@@ -50,8 +50,13 @@ extension Resequencer where Value: ~Copyable {
         guard offset < window else { throw .beyond }
         let slot = Index<Value?>(Ordinal(offset))
         while slots.count <= slot { slots.enqueue(nil) }
-        guard slots[slot] == nil else { throw .waiting }
-        slots[slot] = consume value
+        var arriving: Value? = consume value
+        let isStored = slots.withElement(mutatingAt: slot) { held in
+            guard held == nil else { return false }
+            swap(&held, &arriving)
+            return true
+        }
+        guard isStored == true else { throw .waiting }
         arrived = arrived.add.saturating(.one)
     }
 
