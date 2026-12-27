@@ -52,7 +52,7 @@ extension Resequencer where Value: ~Copyable {
         while slots.count <= slot { slots.enqueue(nil) }
         guard slots[slot] == nil else { throw .waiting }
         slots[slot] = consume value
-        arrived += .one
+        arrived = arrived.add.saturating(.one)
     }
 
     @inlinable
