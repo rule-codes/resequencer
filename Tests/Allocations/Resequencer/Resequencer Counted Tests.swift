@@ -6,10 +6,8 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let window = Cardinal(Swift.UInt(8))
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let first = Ordinal(Swift.UInt(0))
+        static let window = Cardinal(Swift.UInt(8))
+        static let first = Ordinal(Swift.UInt(0))
 
         @Test
         func `Resequencer.init(from:window:) by hand`() {
