@@ -6,8 +6,8 @@
     import Testing
 
     extension Allocations {
-        static let window = Cardinal(Swift.UInt(8))
-        static let first = Ordinal(Swift.UInt(0))
+        static let window = Cardinal(8)
+        static let first = Ordinal(0)
 
         @Test
         func `Resequencer.init(from:window:) by hand`() {

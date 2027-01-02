@@ -232,10 +232,10 @@ extension `Resequencer Tests`.`Arrivals that break a law are refused` {
     @Test
     func `after the last position there is, next is nil and every arrival is behind`() throws {
         var resequencer = Resequencer<Int>(from: Ordinal(UInt.max - 1), window: 4)
-        try resequencer.arrive(2, at: Ordinal(UInt.max))
+        try resequencer.arrive(2, at: Ordinal.max)
         try resequencer.arrive(1, at: Ordinal(UInt.max - 1))
         #expect(resequencer.release() == 1)
-        #expect(resequencer.next == Ordinal(UInt.max))
+        #expect(resequencer.next == Ordinal.max)
         #expect(resequencer.release() == 2)
         #expect(resequencer.next == nil)
         #expect(resequencer.release() == nil)
